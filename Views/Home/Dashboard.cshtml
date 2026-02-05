@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="page-header">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Welcome back, @ViewBag.FullName! Here's what's happening today.</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Total Employees</h3>
+            <p class="stat-value">0</p>
+            <span class="stat-change positive"><i class="fas fa-arrow-up"></i> 0% from last month</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">
+            <i class="fas fa-calendar-check"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Leave Requests</h3>
+            <p class="stat-value">0</p>
+            <span class="stat-change">Pending approval</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">
+            <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Attendance Rate</h3>
+            <p class="stat-value">0%</p>
+            <span class="stat-change">Today's attendance</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">
+            <i class="fas fa-briefcase"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Open Positions</h3>
+            <p class="stat-value">0</p>
+            <span class="stat-change">Active job postings</span>
+        </div>
+    </div>
+</div>
+
+<!-- Content Row -->
+<div class="row">
+    <div class="col-lg-8">
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">Recent Activity</h2>
+                <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body">
+                <p class="text-muted text-center py-4">No recent activity to display.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="content-card">
+            <div class="card-header">
+                <h2 class="card-title">Quick Actions</h2>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="#" class="btn btn-outline-primary"><i class="fas fa-user-plus me-2"></i>Add Employee</a>
+                    <a href="#" class="btn btn-outline-primary"><i class="fas fa-calendar-plus me-2"></i>Request Leave</a>
+                    <a href="#" class="btn btn-outline-primary"><i class="fas fa-file-alt me-2"></i>Generate Report</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

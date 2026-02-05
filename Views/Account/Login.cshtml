@@ -1,0 +1,124 @@
+@model OpenskyHRM.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="auth-wrapper">
+    <!-- Left Side - Branding -->
+    <div class="auth-branding">
+        <div class="branding-content">
+            <a href="/" class="branding-logo">
+                <span class="open">Open</span><span class="sky">Sky</span><span class="hrm">HRM</span>
+            </a>
+            <h1>Manage Your Workforce Efficiently</h1>
+            <p>Streamline HR operations, track attendance, manage payroll, and empower your team with our comprehensive HR management solution.</p>
+            <div class="branding-features">
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Employee Management</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Leave & Attendance</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Payroll Processing</span>
+                </div>
+            </div>
+        </div>
+        <div class="branding-footer">
+            <p>&copy; 2026 OpenskyHRM. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- Right Side - Login Form -->
+    <div class="auth-form-side">
+        <div class="auth-form-container">
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your account to continue</p>
+            </div>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-circle"></i>
+                    @Model.ErrorMessage
+                </div>
+            }
+
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle"></i>
+                    @TempData["SuccessMessage"]
+                </div>
+            }
+
+            <form asp-action="Login" method="post" class="auth-form">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ReturnUrl" />
+
+                <div class="form-group">
+                    <label asp-for="UsernameOrEmail"></label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input asp-for="UsernameOrEmail" class="form-input" placeholder="Enter your username or email" />
+                    </div>
+                    <span asp-validation-for="UsernameOrEmail" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password"></label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input asp-for="Password" class="form-input" placeholder="Enter your password" />
+                        <button type="button" class="toggle-password" onclick="togglePassword(this)">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-wrapper">
+                        <input asp-for="RememberMe" type="checkbox" />
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <span>Sign In</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a asp-controller="Home" asp-action="FreeTrial">Start Free Trial</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePassword(button) {
+            const input = button.previousElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+    </script>
+}

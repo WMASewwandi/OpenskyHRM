@@ -1,0 +1,1007 @@
+@{
+    ViewData["Title"] = "HR Administration";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="hr-admin-page">
+    <!-- Tabs -->
+    <div class="tabs-container">
+        <div class="tabs-nav" id="hrTabs">
+            <button class="tab-btn active" data-tab="users" data-permission="hr-users" id="tab-users">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </button>
+            <button class="tab-btn" data-tab="roles" data-permission="hr-roles" id="tab-roles">
+                <i class="fas fa-user-shield"></i>
+                <span>Manage User Roles</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+        <!-- Users Tab -->
+        <div class="tab-pane active" id="users-tab">
+            <div class="content-card">
+                <div class="card-header">
+                    <h3>System Users</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th class="col-checkbox">
+                                        <button class="bulk-menu-btn" onclick="toggleBulkMenu()">
+                                            <i class="fas fa-caret-down"></i>
+                                        </button>
+                                    </th>
+                                    <th class="sortable" onclick="sortTable('username')">
+                                        Username <i class="fas fa-sort"></i>
+                                    </th>
+                                    <th>Role(s)</th>
+                                    <th>Employee Name</th>
+                                    <th>Status</th>
+                                    <th class="col-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-empty" id="usersEmpty" style="display: none;">
+                        <i class="fas fa-users"></i>
+                        <p>No users found</p>
+                    </div>
+                    <div class="table-loading" id="usersLoading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading...</p>
+                    </div>
+                    <div class="pagination-container" id="usersPagination" style="display: none;">
+                        <div class="pagination-info" id="usersPageInfo"></div>
+                        <div class="pagination-controls" id="usersPageControls"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage User Roles Tab -->
+        <div class="tab-pane" id="roles-tab">
+            <div class="content-card">
+                <div class="card-header">
+                    <h3>User Roles</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table" id="rolesTable">
+                            <thead>
+                                <tr>
+                                    <th>Role Name</th>
+                                    <th>Description</th>
+                                    <th>Users</th>
+                                    <th class="col-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rolesTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-empty" id="rolesEmpty" style="display: none;">
+                        <i class="fas fa-user-shield"></i>
+                        <p>No roles found</p>
+                    </div>
+                    <div class="table-loading" id="rolesLoading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading...</p>
+                    </div>
+                    <div class="pagination-container" id="rolesPagination" style="display: none;">
+                        <div class="pagination-info" id="rolesPageInfo"></div>
+                        <div class="pagination-controls" id="rolesPageControls"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Button -->
+    <button class="btn-add" onclick="openAddUserModal()" id="fabAdd">
+        <i class="fas fa-plus"></i>
+    </button>
+</div>
+
+<!-- Bulk Actions Dropdown -->
+<div class="bulk-dropdown" id="bulkDropdown" style="display: none;">
+    <button onclick="selectAll()">Select All</button>
+    <button onclick="deselectAll()">Deselect All</button>
+    <hr />
+    <button class="text-danger" onclick="deleteSelected()">Delete Selected</button>
+</div>
+
+<!-- Add/Edit User Modal -->
+<div class="modal-overlay" id="userModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2 id="userModalTitle">Add User</h2>
+            <button class="modal-close" onclick="closeUserModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="userForm">
+                <input type="hidden" id="userId" value="0" />
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userFullName">Employee Name <span class="required">*</span></label>
+                        <input type="text" id="userFullName" class="form-input" placeholder="Type for hints..." />
+                        <span class="error-text" id="fullNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="userUsername">Username <span class="required">*</span></label>
+                        <input type="text" id="userUsername" class="form-input" placeholder="Enter username" />
+                        <span class="error-text" id="usernameError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="userEmail">Email <span class="required">*</span></label>
+                        <input type="email" id="userEmail" class="form-input" placeholder="Enter email" />
+                        <span class="error-text" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="userRole">User Role <span class="required">*</span></label>
+                        <select id="userRole" class="form-select">
+                            <!-- Roles will be loaded here -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Status</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="userStatus" value="true" checked />
+                                <span class="radio-dot"></span>
+                                Enabled
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="userStatus" value="false" />
+                                <span class="radio-dot"></span>
+                                Disabled
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row" id="passwordRow">
+                    <div class="form-group">
+                        <label for="userPassword">Password <span class="required" id="passwordRequired">*</span></label>
+                        <input type="password" id="userPassword" class="form-input" placeholder="Enter password" />
+                        <span class="hint-text">For a strong password, please use a hard to guess combination of text with upper and lower case characters, symbols and numbers</span>
+                        <span class="error-text" id="passwordError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="userConfirmPassword">Confirm Password <span class="required" id="confirmPasswordRequired">*</span></label>
+                        <input type="password" id="userConfirmPassword" class="form-input" placeholder="Confirm Password" />
+                        <span class="error-text" id="confirmPasswordError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row" id="changePasswordRow" style="display: none;">
+                    <div class="form-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" id="changePassword" onchange="togglePasswordFields()" />
+                            <span class="checkbox-box"></span>
+                            Change Password
+                        </label>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <span class="required-note"><span class="required">*</span> Required</span>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeUserModal()">Cancel</button>
+                <button type="button" class="btn-save" onclick="saveUser()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Role Modal -->
+<div class="modal-overlay" id="roleModal">
+    <div class="modal-container modal-sm">
+        <div class="modal-header">
+            <h2>Add Role</h2>
+            <button class="modal-close" onclick="closeRoleModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <form id="roleForm">
+                <div class="form-group">
+                    <label for="roleName">Role Name <span class="required">*</span></label>
+                    <input type="text" id="roleName" class="form-input" placeholder="Enter role name" />
+                    <span class="error-text" id="roleNameError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="roleDescription">Description</label>
+                    <textarea id="roleDescription" class="form-textarea" placeholder="Enter description" rows="3"></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <span class="required-note"><span class="required">*</span> Required</span>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeRoleModal()">Cancel</button>
+                <button type="button" class="btn-save" onclick="saveRole()">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal-container modal-sm">
+        <div class="modal-header">
+            <h2>Confirm Delete</h2>
+            <button class="modal-close" onclick="closeDeleteModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="delete-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="deleteMessage">Are you sure you want to delete this item?</p>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+                <button type="button" class="btn-danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let users = [];
+        let roles = [];
+        let selectedUsers = [];
+        let isEditMode = false;
+        
+        // Pagination state
+        let usersPage = 1;
+        let usersPageSize = 10;
+        let usersTotalPages = 1;
+        let usersTotalCount = 0;
+        
+        let rolesPage = 1;
+        let rolesPageSize = 10;
+        let rolesTotalPages = 1;
+        let rolesTotalCount = 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Wait for permissions to load then setup
+            waitForPermissions().then(() => {
+                applyTabPermissions();
+                setupTabs();
+                loadUsers();
+                loadRoles();
+            });
+        });
+        
+        // Wait for permissions to be loaded from layout
+        function waitForPermissions() {
+            return new Promise((resolve) => {
+                const checkPermissions = () => {
+                    if (window.permissionsLoaded === true) {
+                        resolve();
+                    } else {
+                        setTimeout(checkPermissions, 50);
+                    }
+                };
+                // Start checking after a short delay
+                setTimeout(checkPermissions, 50);
+                // Timeout after 3 seconds - default to allow all
+                setTimeout(() => {
+                    if (!window.permissionsLoaded) {
+                        window.userPermissions = ['hr-administration', 'hr-users', 'hr-roles'];
+                        window.permissionsLoaded = true;
+                    }
+                    resolve();
+                }, 3000);
+            });
+        }
+
+        // Apply permissions to tabs
+        function applyTabPermissions() {
+            const tabs = document.querySelectorAll('.tab-btn[data-permission]');
+            let firstVisibleTab = null;
+            
+            // Check if parent HR Administration permission is missing
+            const hasParentAccess = window.userPermissions && window.userPermissions.includes('hr-administration');
+            
+            tabs.forEach(tab => {
+                const permission = tab.dataset.permission;
+                // Tab is visible only if user has BOTH the parent module AND the specific permission
+                const hasAccess = hasParentAccess && window.userPermissions && window.userPermissions.includes(permission);
+                
+                if (!hasAccess) {
+                    tab.style.display = 'none';
+                    // Also hide the corresponding tab pane
+                    const tabId = tab.dataset.tab;
+                    const pane = document.getElementById(tabId + '-tab');
+                    if (pane) pane.style.display = 'none';
+                } else if (!firstVisibleTab) {
+                    firstVisibleTab = tab;
+                }
+            });
+            
+            // Activate first visible tab
+            if (firstVisibleTab && !firstVisibleTab.classList.contains('active')) {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                firstVisibleTab.classList.add('active');
+                const tabId = firstVisibleTab.dataset.tab;
+                document.getElementById(tabId + '-tab').classList.add('active');
+                document.getElementById(tabId + '-tab').style.display = 'block';
+            }
+        }
+
+        // Tab navigation
+        function setupTabs() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.style.display === 'none') return;
+                    
+                    const tabId = this.dataset.tab;
+                    
+                    // Update active tab button
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update active tab content
+                    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                    document.getElementById(tabId + '-tab').classList.add('active');
+                    
+                    // Update FAB action and visibility
+                    updateFabForTab(tabId);
+                });
+            });
+            
+            // Set initial FAB state
+            updateFabForTab('users');
+        }
+        
+        // Update FAB button based on current tab
+        function updateFabForTab(tabId) {
+            const fab = document.getElementById('fabAdd');
+            if (tabId === 'roles') {
+                const hasRolesAccess = window.userPermissions && window.userPermissions.includes('hr-roles');
+                fab.style.display = hasRolesAccess ? 'flex' : 'none';
+                fab.onclick = openAddRoleModal;
+            } else {
+                const hasUsersAccess = window.userPermissions && window.userPermissions.includes('hr-users');
+                fab.style.display = hasUsersAccess ? 'flex' : 'none';
+                fab.onclick = openAddUserModal;
+            }
+        }
+
+        // Load users
+        async function loadUsers(page = 1) {
+            usersPage = page;
+            document.getElementById('usersLoading').style.display = 'flex';
+            document.getElementById('usersTableBody').innerHTML = '';
+            document.getElementById('usersEmpty').style.display = 'none';
+            document.getElementById('usersPagination').style.display = 'none';
+
+            try {
+                const response = await fetch(`/HRAdministration/GetUsers?page=${page}&pageSize=${usersPageSize}`);
+                const result = await response.json();
+                
+                document.getElementById('usersLoading').style.display = 'none';
+                
+                if (result.success) {
+                    users = result.data || [];
+                    usersTotalCount = result.totalCount || 0;
+                    usersTotalPages = result.totalPages || 1;
+                    renderUsers();
+                    renderUsersPagination();
+                } else {
+                    document.getElementById('usersEmpty').style.display = 'flex';
+                    document.getElementById('usersEmpty').querySelector('p').textContent = result.message || 'Failed to load users';
+                }
+            } catch (error) {
+                console.error('Error loading users:', error);
+                document.getElementById('usersLoading').style.display = 'none';
+                document.getElementById('usersEmpty').style.display = 'flex';
+            }
+        }
+
+        // Render users table
+        function renderUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.innerHTML = '';
+
+            if (!users || users.length === 0) {
+                document.getElementById('usersEmpty').style.display = 'flex';
+                return;
+            }
+
+            document.getElementById('usersEmpty').style.display = 'none';
+
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                const userId = user.id || user.Id;
+                const username = user.username || user.Username;
+                const fullName = user.fullName || user.FullName;
+                const email = user.email || user.Email;
+                const isActive = user.isActive !== undefined ? user.isActive : user.IsActive;
+                const isFirstUser = user.isFirstUser !== undefined ? user.isFirstUser : user.IsFirstUser;
+                const userRoles = user.roles || user.Roles || [];
+                
+                row.innerHTML = `
+                    <td class="col-checkbox">
+                        ${!isFirstUser ? `<input type="checkbox" class="user-checkbox" value="${userId}" onchange="updateSelection()" />` : ''}
+                    </td>
+                    <td class="cell-username">${escapeHtml(username)}</td>
+                    <td class="cell-roles">${userRoles.length > 0 ? userRoles.map(r => escapeHtml(r)).join(', ') : '-'}</td>
+                    <td class="cell-name">${escapeHtml(fullName)}</td>
+                    <td>
+                        <span class="status-pill ${isActive ? 'status-enabled' : 'status-disabled'}">
+                            ${isActive ? 'Enabled' : 'Disabled'}
+                        </span>
+                    </td>
+                    <td class="col-actions">
+                        <button class="btn-edit-row" onclick="editUser(${userId})" title="Edit">
+                            <i class="fas fa-pencil-alt"></i>
+                        </button>
+                        ${!isFirstUser ? `
+                            <button class="btn-delete-row" onclick="confirmDeleteUser(${userId})" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        ` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Render users pagination
+        function renderUsersPagination() {
+            const container = document.getElementById('usersPagination');
+            const info = document.getElementById('usersPageInfo');
+            const controls = document.getElementById('usersPageControls');
+            
+            if (usersTotalCount === 0) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'flex';
+            
+            const start = (usersPage - 1) * usersPageSize + 1;
+            const end = Math.min(usersPage * usersPageSize, usersTotalCount);
+            info.textContent = `Showing ${start}-${end} of ${usersTotalCount}`;
+            
+            let html = `
+                <button class="pagination-btn" onclick="loadUsers(1)" ${usersPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-angle-double-left"></i>
+                </button>
+                <button class="pagination-btn" onclick="loadUsers(${usersPage - 1})" ${usersPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-angle-left"></i>
+                </button>
+            `;
+            
+            const maxPages = 5;
+            let startPage = Math.max(1, usersPage - Math.floor(maxPages / 2));
+            let endPage = Math.min(usersTotalPages, startPage + maxPages - 1);
+            
+            if (endPage - startPage + 1 < maxPages) {
+                startPage = Math.max(1, endPage - maxPages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<button class="pagination-btn ${i === usersPage ? 'active' : ''}" onclick="loadUsers(${i})">${i}</button>`;
+            }
+            
+            html += `
+                <button class="pagination-btn" onclick="loadUsers(${usersPage + 1})" ${usersPage === usersTotalPages ? 'disabled' : ''}>
+                    <i class="fas fa-angle-right"></i>
+                </button>
+                <button class="pagination-btn" onclick="loadUsers(${usersTotalPages})" ${usersPage === usersTotalPages ? 'disabled' : ''}>
+                    <i class="fas fa-angle-double-right"></i>
+                </button>
+            `;
+            
+            controls.innerHTML = html;
+        }
+
+        // Load roles
+        async function loadRoles(page = 1) {
+            rolesPage = page;
+            document.getElementById('rolesLoading').style.display = 'flex';
+            document.getElementById('rolesTableBody').innerHTML = '';
+            document.getElementById('rolesEmpty').style.display = 'none';
+            document.getElementById('rolesPagination').style.display = 'none';
+
+            try {
+                const response = await fetch(`/HRAdministration/GetRoles?page=${page}&pageSize=${rolesPageSize}`);
+                const result = await response.json();
+                
+                document.getElementById('rolesLoading').style.display = 'none';
+                
+                if (result.success) {
+                    roles = result.data || [];
+                    rolesTotalCount = result.totalCount || 0;
+                    rolesTotalPages = result.totalPages || 1;
+                    renderRoles();
+                    renderRolesPagination();
+                    populateRoleDropdown();
+                } else {
+                    document.getElementById('rolesEmpty').style.display = 'flex';
+                }
+            } catch (error) {
+                console.error('Error loading roles:', error);
+                document.getElementById('rolesLoading').style.display = 'none';
+                document.getElementById('rolesEmpty').style.display = 'flex';
+            }
+        }
+        
+        // Render roles pagination
+        function renderRolesPagination() {
+            const container = document.getElementById('rolesPagination');
+            const info = document.getElementById('rolesPageInfo');
+            const controls = document.getElementById('rolesPageControls');
+            
+            if (rolesTotalCount === 0) {
+                container.style.display = 'none';
+                return;
+            }
+            
+            container.style.display = 'flex';
+            
+            const start = (rolesPage - 1) * rolesPageSize + 1;
+            const end = Math.min(rolesPage * rolesPageSize, rolesTotalCount);
+            info.textContent = `Showing ${start}-${end} of ${rolesTotalCount}`;
+            
+            let html = `
+                <button class="pagination-btn" onclick="loadRoles(1)" ${rolesPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-angle-double-left"></i>
+                </button>
+                <button class="pagination-btn" onclick="loadRoles(${rolesPage - 1})" ${rolesPage === 1 ? 'disabled' : ''}>
+                    <i class="fas fa-angle-left"></i>
+                </button>
+            `;
+            
+            const maxPages = 5;
+            let startPage = Math.max(1, rolesPage - Math.floor(maxPages / 2));
+            let endPage = Math.min(rolesTotalPages, startPage + maxPages - 1);
+            
+            if (endPage - startPage + 1 < maxPages) {
+                startPage = Math.max(1, endPage - maxPages + 1);
+            }
+            
+            for (let i = startPage; i <= endPage; i++) {
+                html += `<button class="pagination-btn ${i === rolesPage ? 'active' : ''}" onclick="loadRoles(${i})">${i}</button>`;
+            }
+            
+            html += `
+                <button class="pagination-btn" onclick="loadRoles(${rolesPage + 1})" ${rolesPage === rolesTotalPages ? 'disabled' : ''}>
+                    <i class="fas fa-angle-right"></i>
+                </button>
+                <button class="pagination-btn" onclick="loadRoles(${rolesTotalPages})" ${rolesPage === rolesTotalPages ? 'disabled' : ''}>
+                    <i class="fas fa-angle-double-right"></i>
+                </button>
+            `;
+            
+            controls.innerHTML = html;
+        }
+
+        // Render roles table
+        function renderRoles() {
+            const tbody = document.getElementById('rolesTableBody');
+            tbody.innerHTML = '';
+
+            if (!roles || roles.length === 0) {
+                document.getElementById('rolesEmpty').style.display = 'flex';
+                return;
+            }
+
+            document.getElementById('rolesEmpty').style.display = 'none';
+
+            roles.forEach(role => {
+                const roleId = role.id || role.Id;
+                const roleName = role.name || role.Name;
+                const roleDesc = role.description || role.Description || '-';
+                const userCount = users.filter(u => {
+                    const userRoles = u.roles || u.Roles || [];
+                    return userRoles.includes(roleName);
+                }).length;
+                // Check if this is the default role (first role or admin/administrator)
+                const isFirstRole = roles.length > 0 && roleId === Math.min(...roles.map(r => r.id || r.Id));
+                const isDefaultRole = isFirstRole || 
+                                      roleName.toLowerCase() === 'administrator' || 
+                                      roleName.toLowerCase() === 'admin';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="cell-role-name">${escapeHtml(roleName)}</td>
+                    <td>${roleDesc}</td>
+                    <td><span class="count-badge">${userCount}</span></td>
+                    <td class="col-actions">
+                        <a href="/HRAdministration/EditRole/${roleId}" class="btn-edit-row" title="Edit">
+                            <i class="fas fa-pencil-alt"></i>
+                        </a>
+                        ${!isDefaultRole ? `
+                            <button class="btn-delete-row" onclick="confirmDeleteRole(${roleId})" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        ` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Populate role dropdown
+        function populateRoleDropdown() {
+            const select = document.getElementById('userRole');
+            select.innerHTML = '<option value="">-- Select --</option>';
+            roles.forEach(role => {
+                const roleId = role.id || role.Id;
+                const roleName = role.name || role.Name;
+                select.innerHTML += `<option value="${roleId}">${escapeHtml(roleName)}</option>`;
+            });
+        }
+
+        // Open add user modal
+        function openAddUserModal() {
+            isEditMode = false;
+            document.getElementById('userModalTitle').textContent = 'Add User';
+            document.getElementById('userForm').reset();
+            document.getElementById('userId').value = '0';
+            document.getElementById('changePasswordRow').style.display = 'none';
+            document.getElementById('passwordRow').style.display = 'flex';
+            document.getElementById('passwordRequired').style.display = 'inline';
+            document.getElementById('confirmPasswordRequired').style.display = 'inline';
+            document.getElementById('userPassword').required = true;
+            document.getElementById('userConfirmPassword').required = true;
+            document.getElementById('userEmail').disabled = false;
+            clearErrors();
+            document.getElementById('userModal').classList.add('active');
+        }
+
+        // Edit user
+        function editUser(userId) {
+            const user = users.find(u => (u.id || u.Id) === userId);
+            if (!user) return;
+
+            isEditMode = true;
+            document.getElementById('userModalTitle').textContent = 'Edit User';
+            document.getElementById('userId').value = userId;
+            document.getElementById('userFullName').value = user.fullName || user.FullName;
+            document.getElementById('userUsername').value = user.username || user.Username;
+            document.getElementById('userEmail').value = user.email || user.Email;
+            document.getElementById('userEmail').disabled = true;
+            
+            // Set role
+            const roleSelect = document.getElementById('userRole');
+            const userRoles = user.roles || user.Roles || [];
+            const userRole = roles.find(r => userRoles.includes(r.name || r.Name));
+            if (userRole) {
+                roleSelect.value = userRole.id || userRole.Id;
+            }
+
+            // Set status
+            const isActive = user.isActive !== undefined ? user.isActive : user.IsActive;
+            document.querySelector(`input[name="userStatus"][value="${isActive}"]`).checked = true;
+
+            // Password fields
+            document.getElementById('changePasswordRow').style.display = 'flex';
+            document.getElementById('changePassword').checked = false;
+            document.getElementById('passwordRow').style.display = 'none';
+            document.getElementById('userPassword').required = false;
+            document.getElementById('userConfirmPassword').required = false;
+
+            clearErrors();
+            document.getElementById('userModal').classList.add('active');
+        }
+
+        // Toggle password fields
+        function togglePasswordFields() {
+            const showPassword = document.getElementById('changePassword').checked;
+            document.getElementById('passwordRow').style.display = showPassword ? 'flex' : 'none';
+            document.getElementById('userPassword').required = showPassword;
+            document.getElementById('userConfirmPassword').required = showPassword;
+            if (!showPassword) {
+                document.getElementById('userPassword').value = '';
+                document.getElementById('userConfirmPassword').value = '';
+            }
+        }
+
+        // Save user
+        async function saveUser() {
+            clearErrors();
+            
+            const userId = parseInt(document.getElementById('userId').value);
+            const fullName = document.getElementById('userFullName').value.trim();
+            const username = document.getElementById('userUsername').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const roleId = document.getElementById('userRole').value;
+            const isActive = document.querySelector('input[name="userStatus"]:checked').value === 'true';
+            const password = document.getElementById('userPassword').value;
+            const confirmPassword = document.getElementById('userConfirmPassword').value;
+
+            // Validation
+            let isValid = true;
+
+            if (!fullName) {
+                document.getElementById('fullNameError').textContent = 'Required';
+                isValid = false;
+            }
+
+            if (!username) {
+                document.getElementById('usernameError').textContent = 'Required';
+                isValid = false;
+            }
+
+            if (!isEditMode && !email) {
+                document.getElementById('emailError').textContent = 'Required';
+                isValid = false;
+            }
+
+            if (!roleId) {
+                isValid = false;
+            }
+
+            const needPassword = !isEditMode || document.getElementById('changePassword').checked;
+            if (needPassword) {
+                if (!password) {
+                    document.getElementById('passwordError').textContent = 'Required';
+                    isValid = false;
+                } else if (password.length < 6) {
+                    document.getElementById('passwordError').textContent = 'Should have at least 6 characters';
+                    isValid = false;
+                }
+
+                if (password !== confirmPassword) {
+                    document.getElementById('confirmPasswordError').textContent = 'Passwords do not match';
+                    isValid = false;
+                }
+            }
+
+            if (!isValid) return;
+
+            const data = {
+                id: userId,
+                username: username,
+                fullName: fullName,
+                email: email,
+                isActive: isActive,
+                roleIds: [parseInt(roleId)],
+                password: needPassword ? password : null
+            };
+
+            const url = isEditMode ? '/HRAdministration/UpdateUser' : '/HRAdministration/CreateUser';
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    closeUserModal();
+                    loadUsers();
+                } else {
+                    if (result.message.toLowerCase().includes('username')) {
+                        document.getElementById('usernameError').textContent = 'Already exists';
+                    } else if (result.message.toLowerCase().includes('email')) {
+                        document.getElementById('emailError').textContent = 'Already exists';
+                    } else {
+                        alert(result.message);
+                    }
+                }
+            } catch (error) {
+                console.error('Error saving user:', error);
+                alert('An error occurred while saving');
+            }
+        }
+
+        // Close user modal
+        function closeUserModal() {
+            document.getElementById('userModal').classList.remove('active');
+        }
+
+        // Confirm delete user
+        function confirmDeleteUser(userId) {
+            const user = users.find(u => (u.id || u.Id) === userId);
+            if (!user) return;
+
+            const username = user.username || user.Username;
+            document.getElementById('deleteMessage').textContent = `Are you sure you want to delete user "${username}"?`;
+            document.getElementById('confirmDeleteBtn').onclick = () => deleteUser(userId);
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        // Delete user
+        async function deleteUser(userId) {
+            try {
+                const response = await fetch('/HRAdministration/DeleteUser', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: userId })
+                });
+                const result = await response.json();
+
+                closeDeleteModal();
+
+                if (result.success) {
+                    loadUsers();
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                console.error('Error deleting user:', error);
+                alert('An error occurred');
+            }
+        }
+
+        // Role modal functions
+        function openAddRoleModal() {
+            document.getElementById('roleForm').reset();
+            clearErrors();
+            document.getElementById('roleModal').classList.add('active');
+        }
+
+        function closeRoleModal() {
+            document.getElementById('roleModal').classList.remove('active');
+        }
+
+        async function saveRole() {
+            const name = document.getElementById('roleName').value.trim();
+            const description = document.getElementById('roleDescription').value.trim();
+
+            if (!name) {
+                document.getElementById('roleNameError').textContent = 'Required';
+                return;
+            }
+
+            try {
+                const response = await fetch('/HRAdministration/CreateRole', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, description })
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    closeRoleModal();
+                    loadRoles();
+                } else {
+                    document.getElementById('roleNameError').textContent = result.message;
+                }
+            } catch (error) {
+                console.error('Error saving role:', error);
+                alert('An error occurred');
+            }
+        }
+
+        function confirmDeleteRole(roleId) {
+            const role = roles.find(r => (r.id || r.Id) === roleId);
+            if (!role) return;
+
+            const roleName = role.name || role.Name;
+            document.getElementById('deleteMessage').textContent = `Are you sure you want to delete role "${roleName}"?`;
+            document.getElementById('confirmDeleteBtn').onclick = () => deleteRole(roleId);
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        async function deleteRole(roleId) {
+            try {
+                const response = await fetch('/HRAdministration/DeleteRole', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: roleId })
+                });
+                const result = await response.json();
+
+                closeDeleteModal();
+
+                if (result.success) {
+                    loadRoles();
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                console.error('Error deleting role:', error);
+                alert('An error occurred');
+            }
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+        }
+
+        // Bulk actions
+        function toggleBulkMenu() {
+            const dropdown = document.getElementById('bulkDropdown');
+            dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function updateSelection() {
+            selectedUsers = Array.from(document.querySelectorAll('.user-checkbox:checked')).map(cb => parseInt(cb.value));
+        }
+
+        function selectAll() {
+            document.querySelectorAll('.user-checkbox').forEach(cb => cb.checked = true);
+            updateSelection();
+            document.getElementById('bulkDropdown').style.display = 'none';
+        }
+
+        function deselectAll() {
+            document.querySelectorAll('.user-checkbox').forEach(cb => cb.checked = false);
+            updateSelection();
+            document.getElementById('bulkDropdown').style.display = 'none';
+        }
+
+        async function deleteSelected() {
+            document.getElementById('bulkDropdown').style.display = 'none';
+            if (selectedUsers.length === 0) {
+                alert('No users selected');
+                return;
+            }
+
+            if (!confirm(`Delete ${selectedUsers.length} user(s)?`)) {
+                return;
+            }
+
+            for (const userId of selectedUsers) {
+                await fetch('/HRAdministration/DeleteUser', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: userId })
+                });
+            }
+            
+            selectedUsers = [];
+            loadUsers();
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.bulk-menu-btn') && !e.target.closest('.bulk-dropdown')) {
+                document.getElementById('bulkDropdown').style.display = 'none';
+            }
+        });
+
+        // Utility functions
+        function clearErrors() {
+            document.querySelectorAll('.error-text').forEach(el => el.textContent = '');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function sortTable(column) {
+            users.sort((a, b) => {
+                const aVal = a[column] || a[column.charAt(0).toUpperCase() + column.slice(1)] || '';
+                const bVal = b[column] || b[column.charAt(0).toUpperCase() + column.slice(1)] || '';
+                return aVal.localeCompare(bVal);
+            });
+            renderUsers();
+        }
+    </script>
+}

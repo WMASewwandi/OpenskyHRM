@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Registration Successful";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<section class="auth-section">
+    <div class="auth-container">
+        <div class="auth-card success-card">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            
+            <h1>Registration Successful!</h1>
+            
+            <p class="success-message">
+                Your OpenskyHRM account has been created successfully.
+            </p>
+
+            <div class="email-notice">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <strong>Check your email</strong>
+                    <p>We've sent your login credentials to <strong>@ViewBag.RegisteredEmail</strong></p>
+                </div>
+            </div>
+
+            <div class="next-steps">
+                <h3>What's next?</h3>
+                <ul>
+                    <li><i class="fas fa-check"></i> Check your inbox (and spam folder) for the welcome email</li>
+                    <li><i class="fas fa-check"></i> Use the credentials to log in</li>
+                    <li><i class="fas fa-check"></i> Start your 30-day free trial</li>
+                </ul>
+            </div>
+
+            <a asp-controller="Account" asp-action="Login" class="btn-login">
+                <span>Go to Login</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>

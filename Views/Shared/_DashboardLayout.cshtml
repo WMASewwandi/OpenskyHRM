@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - OpenskyHRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="sidebar-logo">
+                    <span class="logo-text">
+                        <span class="open">Open</span><span class="sky">Sky</span><span class="hrm">HRM</span>
+                    </span>
+                    <span class="logo-icon">
+                        <span class="open">O</span><span class="sky">S</span>
+                    </span>
+                </a>
+            </div>
+
+            <!-- User Profile with Arrow Toggle -->
+            <div class="sidebar-profile">
+                <div class="profile-avatar">
+                    <img src="https://ui-avatars.com/api/?name=@Context.Session.GetString("FullName")&background=E53935&color=fff&size=50" alt="User" />
+                </div>
+                <div class="profile-info">
+                    <span class="profile-name">@Context.Session.GetString("FullName")</span>
+                    <span class="profile-role">@(Context.Session.GetString("UserRole") ?? "User")</span>
+                </div>
+                <button class="sidebar-arrow-toggle" id="sidebarToggle">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-list" id="navList">
+                    <li class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "HRAdministration" ? "active" : "")" 
+                        data-permission="hr-administration" id="nav-hr-administration">
+                        <a href="/HRAdministration" class="nav-link">
+                            <i class="fas fa-user-shield"></i>
+                            <span>HR Administration</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-wrapper">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="mobile-toggle" id="mobileToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search..." />
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    @if (Context.Session.GetString("IsTrial") == "True")
+                    {
+                        <div class="trial-badge">
+                            <i class="fas fa-clock"></i>
+                            <span>@Context.Session.GetString("TrialDaysRemaining") days left</span>
+                        </div>
+                    }
+
+                    <div class="header-icons">
+                        <button class="icon-btn" title="Notifications">
+                            <i class="fas fa-bell"></i>
+                            <span class="badge">3</span>
+                        </button>
+                        <button class="icon-btn" title="Messages">
+                            <i class="fas fa-envelope"></i>
+                            <span class="badge">5</span>
+                        </button>
+                    </div>
+
+                    <div class="header-user dropdown">
+                        <button class="user-dropdown-btn" data-bs-toggle="dropdown">
+                            <div class="user-avatar-sm">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span class="user-name-header">@Context.Session.GetString("FullName")</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form asp-controller="Account" asp-action="Logout" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="fas fa-sign-out-alt"></i> Logout
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="main-content">
+                <div class="content-wrapper">
+                    @RenderBody()
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // Sidebar toggle functionality
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileToggle = document.getElementById('mobileToggle');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const mainWrapper = document.querySelector('.main-wrapper');
+
+        function toggleSidebar() {
+            sidebar.classList.toggle('collapsed');
+            document.body.classList.toggle('sidebar-collapsed');
+            
+            // Rotate arrow icon
+            const arrowIcon = sidebarToggle.querySelector('i');
+            if (sidebar.classList.contains('collapsed')) {
+                arrowIcon.style.transform = 'rotate(0deg)';
+            } else {
+                arrowIcon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        function toggleMobileSidebar() {
+            sidebar.classList.toggle('mobile-open');
+            sidebarOverlay.classList.toggle('active');
+        }
+
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', toggleSidebar);
+            // Set initial arrow direction
+            sidebarToggle.querySelector('i').style.transform = 'rotate(180deg)';
+        }
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', toggleMobileSidebar);
+        }
+
+        if (sidebarOverlay) {
+            sidebarOverlay.addEventListener('click', toggleMobileSidebar);
+        }
+
+        // Global user permissions
+        window.userPermissions = [];
+        window.permissionsLoaded = false;
+
+        // Load user permissions and apply to navigation
+        async function loadUserPermissions() {
+            try {
+                const response = await fetch('/HRAdministration/GetUserPermissions');
+                const result = await response.json();
+                
+                if (result.success) {
+                    window.userPermissions = result.permissions || [];
+                } else {
+                    // Default to all permissions if API fails
+                    window.userPermissions = ['hr-administration', 'hr-users', 'hr-roles'];
+                }
+                applyNavigationPermissions();
+            } catch (error) {
+                console.error('Error loading permissions:', error);
+                // Default to all permissions on error
+                window.userPermissions = ['hr-administration', 'hr-users', 'hr-roles'];
+            } finally {
+                window.permissionsLoaded = true;
+            }
+        }
+
+        // Apply permissions to navigation items
+        function applyNavigationPermissions() {
+            const navItems = document.querySelectorAll('[data-permission]');
+            navItems.forEach(item => {
+                const permissionKey = item.dataset.permission;
+                if (!window.userPermissions.includes(permissionKey)) {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Check if user has a specific permission
+        window.hasPermission = function(permissionKey) {
+            return window.userPermissions.includes(permissionKey);
+        };
+
+        // Load permissions on page load
+        loadUserPermissions();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

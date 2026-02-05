@@ -1,0 +1,181 @@
+@model OpenskyHRM.Models.ViewModels.RegistrationViewModel
+@{
+    ViewData["Title"] = "30-Day Free Trial";
+}
+
+<section class="trial-section">
+    <div class="trial-container">
+        <!-- Left Side - Hero Content -->
+        <div class="trial-left">
+            <h1 class="trial-title">
+                The World's Most<br/>
+                Flexible <span class="highlight-blue">HR Software.</span><br/>
+                Try It Free for <span class="highlight-blue">30 Days.</span>
+            </h1>
+            
+            <div class="devices-mockup">
+                <div class="device laptop">
+                    <div class="screen">
+                        <div class="mockup-header"></div>
+                        <div class="mockup-sidebar"></div>
+                        <div class="mockup-content">
+                            <div class="mockup-row"></div>
+                            <div class="mockup-row"></div>
+                            <div class="mockup-row"></div>
+                            <div class="mockup-row"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="device tablet">
+                    <div class="screen">
+                        <div class="mockup-calendar"></div>
+                    </div>
+                </div>
+                <div class="device phone">
+                    <div class="screen">
+                        <div class="mockup-app"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Signup Form -->
+        <div class="trial-right">
+            <div class="signup-card">
+                <h2 class="form-title">
+                    Start Your <span class="highlight-red">30-Day Free Trial</span>
+                </h2>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle"></i>
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <span>@error.ErrorMessage</span>
+                        }
+                    </div>
+                }
+                
+                <form asp-controller="Account" asp-action="Register" method="post" class="trial-form">
+                    @Html.AntiForgeryToken()
+                    
+                    <div class="form-group full-width">
+                        <input asp-for="Username" class="form-input" placeholder="Pick a username (no spaces)" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                        <span id="username-check" class="validation-feedback"></span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <input asp-for="CompanyName" class="form-input" placeholder="Company Name (optional)" />
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input asp-for="FullName" class="form-input" placeholder="Your Full Name*" />
+                            <span asp-validation-for="FullName" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <input asp-for="BusinessEmail" class="form-input" placeholder="Business Email*" />
+                            <span asp-validation-for="BusinessEmail" class="text-danger"></span>
+                            <span id="email-check" class="validation-feedback"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input asp-for="PhoneNumber" class="form-input" placeholder="Phone Number*" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <select asp-for="Country" class="form-input form-select">
+                                <option value="">Select Country*</option>
+                                <option value="United States">United States</option>
+                                <option value="United Kingdom">United Kingdom</option>
+                                <option value="Canada">Canada</option>
+                                <option value="Australia">Australia</option>
+                                <option value="Germany">Germany</option>
+                                <option value="France">France</option>
+                                <option value="India">India</option>
+                                <option value="Japan">Japan</option>
+                                <option value="Singapore">Singapore</option>
+                                <option value="United Arab Emirates">United Arab Emirates</option>
+                                <option value="Sri Lanka">Sri Lanka</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span asp-validation-for="Country" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-get-trial" id="submit-btn">
+                        <span>Get Your Free Trial</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <p class="login-link">
+                    Already have an account? <a asp-controller="Account" asp-action="Login">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Username availability check
+        let usernameTimeout;
+        document.getElementById('Username').addEventListener('input', function() {
+            clearTimeout(usernameTimeout);
+            const username = this.value.trim();
+            const feedback = document.getElementById('username-check');
+            
+            if (username.length < 3) {
+                feedback.textContent = '';
+                return;
+            }
+
+            usernameTimeout = setTimeout(async () => {
+                try {
+                    const response = await fetch(`/Account/CheckUsername?username=${encodeURIComponent(username)}`);
+                    const data = await response.json();
+                    feedback.textContent = data.message;
+                    feedback.className = 'validation-feedback ' + (data.available ? 'success' : 'error');
+                } catch (e) {
+                    feedback.textContent = '';
+                }
+            }, 500);
+        });
+
+        // Email availability check
+        let emailTimeout;
+        document.getElementById('BusinessEmail').addEventListener('input', function() {
+            clearTimeout(emailTimeout);
+            const email = this.value.trim();
+            const feedback = document.getElementById('email-check');
+            
+            if (!email.includes('@@')) {
+                feedback.textContent = '';
+                return;
+            }
+
+            emailTimeout = setTimeout(async () => {
+                try {
+                    const response = await fetch(`/Account/CheckEmail?email=${encodeURIComponent(email)}`);
+                    const data = await response.json();
+                    feedback.textContent = data.message;
+                    feedback.className = 'validation-feedback ' + (data.available ? 'success' : 'error');
+                } catch (e) {
+                    feedback.textContent = '';
+                }
+            }, 500);
+        });
+
+        // Form submission loading state
+        document.querySelector('.trial-form').addEventListener('submit', function() {
+            const btn = document.getElementById('submit-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating your account...';
+            btn.disabled = true;
+        });
+    </script>
+}
