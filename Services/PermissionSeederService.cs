@@ -21,9 +21,11 @@ public class PermissionSeederService : IPermissionSeederService
         new PermissionSeed("Users", "Manage system users", "HR Administration", "hr-users", 2),
         new PermissionSeed("Manage User Roles", "Manage user roles and permissions", "HR Administration", "hr-roles", 3),
         
-        // Add more modules here as needed:
-        // new PermissionSeed("Dashboard", "Access to Dashboard", "Dashboard", "dashboard", 10),
-        // new PermissionSeed("Employee Management", "Manage employees", "Employees", "employees", 20),
+        // Employee Management Module
+        new PermissionSeed("Employee Management", "Access to Employee Management module", "Employee Management", "employee-management", 10),
+        new PermissionSeed("Employee List", "View and manage employee list", "Employee Management", "employee-list", 11),
+        new PermissionSeed("My Profile", "View and edit own profile", "Employee Management", "my-profile", 12),
+        new PermissionSeed("Directory", "View employee directory", "Employee Management", "directory", 13),
     };
 
     public PermissionSeederService(TenantDbContextFactory tenantFactory, ILogger<PermissionSeederService> logger)

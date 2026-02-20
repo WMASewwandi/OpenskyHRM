@@ -375,7 +375,8 @@ C:\Cipherlabz\OpenskyHRM\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.M
 C:\Cipherlabz\OpenskyHRM\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Cipherlabz\OpenskyHRM\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Cipherlabz\OpenskyHRM\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
-C:\Cipherlabz\OpenskyHRM\obj\Debug\net9.0\compressed\xvqmat766i-wi3dvu66ar.gz
 C:\Cipherlabz\OpenskyHRM\obj\Debug\net9.0\compressed\b3vajoo6qv-hivuxtvf1a.gz
-C:\Cipherlabz\OpenskyHRM\obj\Debug\net9.0\compressed\zzys5h0vo6-maw1l6ay07.gz
 C:\Cipherlabz\OpenskyHRM\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
+C:\Cipherlabz\OpenskyHRM\obj\Debug\net9.0\OpenskyHRM.sourcelink.json
+C:\Cipherlabz\OpenskyHRM\obj\Debug\net9.0\compressed\zzys5h0vo6-yf2blywxxh.gz
+C:\Cipherlabz\OpenskyHRM\obj\Debug\net9.0\compressed\xvqmat766i-qvz4da47oj.gz

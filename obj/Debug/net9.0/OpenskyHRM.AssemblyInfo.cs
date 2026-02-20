@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OpenskyHRM")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+59fb5ac349b9d8ffbc08fdfaf1990608a0d90ec5")]
 [assembly: System.Reflection.AssemblyProductAttribute("OpenskyHRM")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OpenskyHRM")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

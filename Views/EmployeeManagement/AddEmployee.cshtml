@@ -1,0 +1,424 @@
+@{
+    ViewData["Title"] = "Add Employee Wizard";
+    Layout = "~/Views/Shared/_DashboardLayout.cshtml";
+}
+
+<div class="wizard-page">
+    <!-- Breadcrumb Header -->
+    <div class="wizard-header">
+        <a href="/EmployeeManagement" class="back-link">
+            <i class="fas fa-home"></i>
+        </a>
+        
+        <!-- Wizard Steps -->
+        <div class="wizard-steps-inline">
+            <div class="wizard-step-inline active" id="wizardStep1" onclick="goToStep(1)">
+                <div class="step-number">1</div>
+            </div>
+            <div class="step-line-inline" id="stepLine1"></div>
+            <div class="wizard-step-inline" id="wizardStep2" onclick="goToStep(2)">
+                <div class="step-number">2</div>
+            </div>
+        </div>
+        
+        <div class="wizard-header-right">
+            <button class="btn-help"><i class="fas fa-question-circle"></i></button>
+        </div>
+    </div>
+
+    <!-- Wizard Content -->
+    <div class="wizard-content">
+        <form id="wizardForm">
+            <!-- Step 1: Personal Details -->
+            <div class="wizard-panel active" id="step1Panel">
+                <h3 class="section-title">Personal Details</h3>
+                
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label class="form-label-top">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" class="form-input" value="" />
+                        <span class="error-text" id="firstNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Middle Name</label>
+                        <input type="text" id="middleName" class="form-input" value="" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" class="form-input" value="" />
+                        <span class="error-text" id="lastNameError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="toggle-label">
+                            <span class="toggle-switch toggle-switch-orange">
+                                <input type="checkbox" id="autoGenerateId" checked />
+                                <span class="toggle-slider"></span>
+                            </span>
+                            Auto Generate Employee ID
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row" id="employeeIdRow" style="display: none;">
+                    <div class="form-group" style="flex: 0 0 50%;">
+                        <label class="form-label-top">Employee ID <span class="required">*</span></label>
+                        <input type="text" id="employeeCode" class="form-input" />
+                        <span class="error-text" id="employeeCodeError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label-top">Other Id</label>
+                        <input type="text" id="otherId" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">SSN/AADHAAR/ID NO</label>
+                        <input type="text" id="ssnNumber" class="form-input" />
+                    </div>
+                </div>
+
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label class="form-label-top">Date of Birth</label>
+                        <input type="date" id="dateOfBirth" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Marital Status</label>
+                        <select id="maritalStatus" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Divorced">Divorced</option>
+                            <option value="Widowed">Widowed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Gender</label>
+                        <select id="gender" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label class="form-label-top">Nationality</label>
+                        <select id="nationality" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="Sri Lankan">Sri Lankan</option>
+                            <option value="Indian">Indian</option>
+                            <option value="American">American</option>
+                            <option value="British">British</option>
+                            <option value="Australian">Australian</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Driver's License Number</label>
+                        <input type="text" id="driversLicense" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">License Expiry Date</label>
+                        <input type="date" id="licenseExpiry" class="form-input" />
+                    </div>
+                </div>
+
+                <p class="required-note"><span class="required">*</span> Required field</p>
+            </div>
+
+            <!-- Step 2: Employment Details -->
+            <div class="wizard-panel" id="step2Panel">
+                <h3 class="section-title">Employment Details</h3>
+                
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label class="form-label-top">Probation End Date</label>
+                        <input type="date" id="probationEndDate" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Date of Permanency</label>
+                        <input type="date" id="dateOfPermanency" class="form-input" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Job Title</label>
+                        <select id="jobTitle" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="Software Engineer">Software Engineer</option>
+                            <option value="Senior Developer">Senior Developer</option>
+                            <option value="Project Manager">Project Manager</option>
+                            <option value="HR Manager">HR Manager</option>
+                            <option value="Accountant">Accountant</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label class="form-label-top">Employment Status</label>
+                        <select id="employmentStatus" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="Full-Time Permanent">Full-Time Permanent</option>
+                            <option value="Full-Time Contract">Full-Time Contract</option>
+                            <option value="Full-Time Probation">Full-Time Probation</option>
+                            <option value="Part-Time Contract">Part-Time Contract</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Job Specification</label>
+                        <input type="text" id="jobSpecification" class="form-input" placeholder="Not Defined" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Job Category</label>
+                        <select id="jobCategory" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="Officials and Managers">Officials and Managers</option>
+                            <option value="Professionals">Professionals</option>
+                            <option value="Technicians">Technicians</option>
+                            <option value="Sales Workers">Sales Workers</option>
+                            <option value="Service Workers">Service Workers</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row form-row-3">
+                    <div class="form-group">
+                        <label class="form-label-top">Sub Unit</label>
+                        <select id="subUnit" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Human Resources">Human Resources</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Sales">Sales</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Cost Center</label>
+                        <input type="text" id="costCenter" class="form-input" placeholder="Type for hints..." />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label-top">Work Schedule <span class="required">*</span></label>
+                        <select id="workSchedule" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="Default Schedule">Default Schedule</option>
+                            <option value="Flexible Hours">Flexible Hours</option>
+                            <option value="Night Shift">Night Shift</option>
+                        </select>
+                        <span class="error-text" id="workScheduleError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 0 0 33%;">
+                        <label class="form-label-top">Pay Policy</label>
+                        <select id="payPolicy" class="form-select">
+                            <option value="">-- Select --</option>
+                            <option value="Monthly">Monthly</option>
+                            <option value="Bi-Weekly">Bi-Weekly</option>
+                            <option value="Weekly">Weekly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label-top">Comments</label>
+                        <textarea id="comments" class="form-textarea" placeholder="Enter comments..." rows="3"></textarea>
+                    </div>
+                </div>
+
+                <hr class="form-divider" />
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="toggle-label">
+                            <span class="toggle-switch toggle-switch-orange">
+                                <input type="checkbox" id="includeContractDetails" onchange="toggleContractFields()" />
+                                <span class="toggle-slider"></span>
+                            </span>
+                            Include Employment Contract Details
+                        </label>
+                    </div>
+                </div>
+
+                <div id="contractDetailsSection" style="display: none;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label-top">Contract Start Date</label>
+                            <input type="date" id="contractStartDate" class="form-input" />
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label-top">Contract End Date</label>
+                            <input type="date" id="contractEndDate" class="form-input" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Wizard Footer -->
+    <div class="wizard-footer">
+        <button type="button" class="btn-prev" id="btnPrev" onclick="prevStep()" style="display: none;">Prev</button>
+        <div class="flex-spacer"></div>
+        <button type="button" class="btn-next" id="btnNext" onclick="nextStep()">Next</button>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentStep = 1;
+        const totalSteps = 2;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load data from session storage if available
+            const empData = sessionStorage.getItem('newEmployeeData');
+            if (empData) {
+                const data = JSON.parse(empData);
+                if (data.firstName) document.getElementById('firstName').value = data.firstName;
+                if (data.middleName) document.getElementById('middleName').value = data.middleName;
+                if (data.lastName) document.getElementById('lastName').value = data.lastName;
+            }
+            
+            // Auto generate ID toggle
+            document.getElementById('autoGenerateId').addEventListener('change', function() {
+                document.getElementById('employeeIdRow').style.display = this.checked ? 'none' : 'flex';
+            });
+            
+            updateWizardUI();
+        });
+
+        function goToStep(step) {
+            if (step <= currentStep || step === currentStep + 1) {
+                currentStep = step;
+                updateWizardUI();
+            }
+        }
+
+        function nextStep() {
+            if (currentStep === 1) {
+                if (!validateStep1()) return;
+            }
+            
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateWizardUI();
+            } else {
+                saveEmployee();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateWizardUI();
+            }
+        }
+
+        function updateWizardUI() {
+            // Update step indicators
+            for (let i = 1; i <= totalSteps; i++) {
+                const stepEl = document.getElementById(`wizardStep${i}`);
+                const panelEl = document.getElementById(`step${i}Panel`);
+                
+                if (i < currentStep) {
+                    stepEl.classList.add('completed');
+                    stepEl.classList.remove('active');
+                } else if (i === currentStep) {
+                    stepEl.classList.add('active');
+                    stepEl.classList.remove('completed');
+                } else {
+                    stepEl.classList.remove('active', 'completed');
+                }
+                
+                // Update step line
+                if (i < totalSteps) {
+                    const lineEl = document.getElementById(`stepLine${i}`);
+                    if (i < currentStep) {
+                        lineEl.classList.add('completed');
+                    } else {
+                        lineEl.classList.remove('completed');
+                    }
+                }
+                
+                // Show/hide panels
+                if (i === currentStep) {
+                    panelEl.classList.add('active');
+                } else {
+                    panelEl.classList.remove('active');
+                }
+            }
+            
+            // Update buttons
+            document.getElementById('btnPrev').style.display = currentStep > 1 ? 'inline-block' : 'none';
+            document.getElementById('btnNext').textContent = currentStep === totalSteps ? 'Save' : 'Next';
+        }
+
+        function validateStep1() {
+            let isValid = true;
+            clearErrors();
+            
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            
+            if (!firstName) {
+                document.getElementById('firstNameError').textContent = 'Required';
+                isValid = false;
+            }
+            
+            if (!lastName) {
+                document.getElementById('lastNameError').textContent = 'Required';
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        function toggleContractFields() {
+            const show = document.getElementById('includeContractDetails').checked;
+            document.getElementById('contractDetailsSection').style.display = show ? 'block' : 'none';
+        }
+
+        async function saveEmployee() {
+            // Collect all data and save
+            const data = {
+                firstName: document.getElementById('firstName').value.trim(),
+                middleName: document.getElementById('middleName').value.trim(),
+                lastName: document.getElementById('lastName').value.trim(),
+                jobTitle: document.getElementById('jobTitle').value,
+                employmentStatus: document.getElementById('employmentStatus').value,
+                subUnit: document.getElementById('subUnit').value,
+                isActive: true
+            };
+            
+            try {
+                const response = await fetch('/EmployeeManagement/CreateEmployee', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    sessionStorage.removeItem('newEmployeeData');
+                    window.location.href = '/EmployeeManagement';
+                } else {
+                    alert(result.message || 'Failed to save employee');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred');
+            }
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.error-text').forEach(el => el.textContent = '');
+        }
+    </script>
+}
