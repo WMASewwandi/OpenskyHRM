@@ -1,0 +1,133 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Cipherlabz\\OpenskyHRM\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|c:\\cipherlabz\\openskyhrm\\migrations\\tenant\\20260205103812_addpermissionstables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|solutionrelative:migrations\\tenant\\20260205103812_addpermissionstables.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|c:\\cipherlabz\\openskyhrm\\migrations\\tenant\\tenantdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|solutionrelative:migrations\\tenant\\tenantdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|c:\\cipherlabz\\openskyhrm\\migrations\\tenant\\20260205053547_addinitialmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|solutionrelative:migrations\\tenant\\20260205053547_addinitialmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|c:\\cipherlabz\\openskyhrm\\models\\tenant\\permission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|solutionrelative:models\\tenant\\permission.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|c:\\cipherlabz\\openskyhrm\\data\\masterdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|solutionrelative:data\\masterdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|c:\\cipherlabz\\openskyhrm\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|c:\\cipherlabz\\openskyhrm\\migrations\\master\\20260205053400_addinitialmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7B715E6-F243-4314-895A-3E94C87A3A95}|OpenskyHRM.csproj|solutionrelative:migrations\\master\\20260205053400_addinitialmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "20260205103812_AddPermissionsTables.cs",
+              "DocumentMoniker": "C:\\Cipherlabz\\OpenskyHRM\\Migrations\\Tenant\\20260205103812_AddPermissionsTables.cs",
+              "RelativeDocumentMoniker": "Migrations\\Tenant\\20260205103812_AddPermissionsTables.cs",
+              "ToolTip": "C:\\Cipherlabz\\OpenskyHRM\\Migrations\\Tenant\\20260205103812_AddPermissionsTables.cs",
+              "RelativeToolTip": "Migrations\\Tenant\\20260205103812_AddPermissionsTables.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAmwA0AAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-05T10:38:12.954Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "TenantDbContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Cipherlabz\\OpenskyHRM\\Migrations\\Tenant\\TenantDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "Migrations\\Tenant\\TenantDbContextModelSnapshot.cs",
+              "ToolTip": "C:\\Cipherlabz\\OpenskyHRM\\Migrations\\Tenant\\TenantDbContextModelSnapshot.cs",
+              "RelativeToolTip": "Migrations\\Tenant\\TenantDbContextModelSnapshot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-05T10:32:51.801Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Permission.cs",
+              "DocumentMoniker": "C:\\Cipherlabz\\OpenskyHRM\\Models\\Tenant\\Permission.cs",
+              "RelativeDocumentMoniker": "Models\\Tenant\\Permission.cs",
+              "ToolTip": "C:\\Cipherlabz\\OpenskyHRM\\Models\\Tenant\\Permission.cs",
+              "RelativeToolTip": "Models\\Tenant\\Permission.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-05T10:32:31.328Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "20260205053547_AddInitialMigration.cs",
+              "DocumentMoniker": "C:\\Cipherlabz\\OpenskyHRM\\Migrations\\Tenant\\20260205053547_AddInitialMigration.cs",
+              "RelativeDocumentMoniker": "Migrations\\Tenant\\20260205053547_AddInitialMigration.cs",
+              "ToolTip": "C:\\Cipherlabz\\OpenskyHRM\\Migrations\\Tenant\\20260205053547_AddInitialMigration.cs",
+              "RelativeToolTip": "Migrations\\Tenant\\20260205053547_AddInitialMigration.cs",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAAAA0AAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-05T05:35:48.372Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "20260205053400_AddInitialMigration.cs",
+              "DocumentMoniker": "C:\\Cipherlabz\\OpenskyHRM\\Migrations\\Master\\20260205053400_AddInitialMigration.cs",
+              "RelativeDocumentMoniker": "Migrations\\Master\\20260205053400_AddInitialMigration.cs",
+              "ToolTip": "C:\\Cipherlabz\\OpenskyHRM\\Migrations\\Master\\20260205053400_AddInitialMigration.cs",
+              "RelativeToolTip": "Migrations\\Master\\20260205053400_AddInitialMigration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-05T05:34:00.955Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MasterDbContext.cs",
+              "DocumentMoniker": "C:\\Cipherlabz\\OpenskyHRM\\Data\\MasterDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\MasterDbContext.cs",
+              "ToolTip": "C:\\Cipherlabz\\OpenskyHRM\\Data\\MasterDbContext.cs",
+              "RelativeToolTip": "Data\\MasterDbContext.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABgAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-05T05:27:52.893Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Cipherlabz\\OpenskyHRM\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Cipherlabz\\OpenskyHRM\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAABXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-05T05:26:43.078Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -641,7 +641,7 @@ namespace OpenskyHRM.Controllers
                 catch
                 {
                     // Legacy database - return all permissions
-                    return Json(new { success = true, permissions = new[] { "hr-administration", "hr-users", "hr-roles" } });
+                    return Json(new { success = true, permissions = new[] { "hr-administration", "hr-users", "hr-roles", "employee-management", "employee-list", "my-profile", "directory" } });
                 }
 
                 // Get user's roles
@@ -660,7 +660,7 @@ namespace OpenskyHRM.Controllers
                 if (!hasAnyPermissions)
                 {
                     // No permissions configured - allow all
-                    return Json(new { success = true, permissions = new[] { "hr-administration", "hr-users", "hr-roles" } });
+                    return Json(new { success = true, permissions = new[] { "hr-administration", "hr-users", "hr-roles", "employee-management", "employee-list", "my-profile", "directory" } });
                 }
 
                 // Get all permission keys for the user's roles
@@ -676,7 +676,7 @@ namespace OpenskyHRM.Controllers
             catch
             {
                 // Fail open for legacy databases
-                return Json(new { success = true, permissions = new[] { "hr-administration", "hr-users", "hr-roles" } });
+                return Json(new { success = true, permissions = new[] { "hr-administration", "hr-users", "hr-roles", "employee-management", "employee-list", "my-profile", "directory" } });
             }
         }
     }

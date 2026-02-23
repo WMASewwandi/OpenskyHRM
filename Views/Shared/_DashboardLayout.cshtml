@@ -50,6 +50,13 @@
                             <span>HR Administration</span>
                         </a>
                     </li>
+                    <li class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "EmployeeManagement" ? "active" : "")" 
+                        data-permission="employee-management" id="nav-employee-management">
+                        <a href="/EmployeeManagement" class="nav-link">
+                            <i class="fas fa-users"></i>
+                            <span>Employee Management</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
 
